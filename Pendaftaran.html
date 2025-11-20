@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Sekolah</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 25px;
+            margin: auto;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .btn-area {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .next {
+            background: #007bff;
+            color: white;
+        }
+        .prev {
+            background: #6c757d;
+            color: white;
+        }
+        .submit {
+            background: #28a745;
+            color: white;
+            width: 100%;
+        }
+
+        #preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            display: none;
+            object-fit: cover;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Formulir Pendaftaran Siswa Baru</h2>
+
+    <!-- SECTION 1 -->
+    <div class="section active" id="section1">
+        <h3>1. Data Pribadi</h3>
+
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" required>
+
+        <label>Tempat Lahir</label>
+        <input type="text" id="tempatLahir">
+
+        <label>Tanggal Lahir</label>
+        <input type="date" id="tglLahir">
+
+        <label>Jenis Kelamin</label>
+        <select id="jk">
+            <option value="">-- Pilih --</option>
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+        </select>
+
+        <label>Foto Siswa</label>
+        <input type="file" accept="image/*" onchange="previewFoto(event)">
+        <img id="preview" />
+
+        <div class="btn-area">
+            <button class="next" onclick="next(1)">Berikutnya</button>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" id="section2">
+        <h3>2. Data Orang Tua</h3>
+
+        <label>Nama Ayah</label>
+        <input type="text" id="namaAyah">
+
+        <label>Pekerjaan Ayah</label>
+        <input type="text" id="jobAyah">
+
+        <label>Nama Ibu</label>
+        <input type="text" id="namaIbu">
+
+        <label>Pekerjaan Ibu</label>
+        <input type="text" id="jobIbu">
+
+        <label>No. Telepon Orang Tua</label>
+        <input type="tel" id="telpOrtu">
+
+        <div class="btn-area">
+            <button class="prev" onclick="prev(2)">Sebelumnya</button>
+            <button class="next" onclick="next(2)">Berikutnya</button>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section" id="section3">
+        <h3>3. Data Pendidikan</h3>
+
+        <label>Pilih Jenjang</label>
+        <select id="jenjang" onchange="updateJurusan()">
+            <option value="">-- Pilih --</option>
+            <option>SMP</option>
+            <option>SMA</option>
+            <option>SMK</option>
+        </select>
+
+        <label>Pilih Jurusan</label>
+        <select id="jurusan">
+            <option value="">-- Pilih Jenjang Dulu --</option>
+        </select>
+
+        <label>Upload Ijazah / Raport</label>
+        <input type="file" accept=".pdf,.jpg,.png">
+
+        <div class="btn-area">
+            <button class="prev" onclick="prev(3)">Sebelumnya</button>
+            <button class="next" onclick="next(3)">Berikutnya</button>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section" id="section4">
+        <h3>4. Konfirmasi & Kirim</h3>
+        <p>Pastikan semua data sudah benar sebelum mengirim.</p>
+
+        <button class="submit" onclick="submitForm()">Kirim Formulir</button>
+    </div>
+
+</div>
+
+<script>
+    // Navigasi
+    function next(sec) {
+        document.getElementById("section" + sec).classList.remove("active");
+        document.getElementById("section" + (sec + 1)).classList.add("active");
+    }
+
+    function prev(sec) {
+        document.getElementById("section" + sec).classList.remove("active");
+        document.getElementById("section" + (sec - 1)).classList.add("active");
+    }
+
+    // Preview Foto
+    function previewFoto(event) {
+        const img = document.getElementById("preview");
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = "block";
+    }
+
+    // Dropdown dinamis jurusan
+    function updateJurusan() {
+        const jenjang = document.getElementById("jenjang").value;
+        const jurusan = document.getElementById("jurusan");
+
+        let list = [];
+
+        if (jenjang === "SMA") {
+            list = ["IPA", "IPS", "Bahasa"];
+        } else if (jenjang === "SMK") {
+            list = ["TKJ", "RPL", "Akuntansi", "Multimedia", "Perhotelan"];
+        } else {
+            list = ["Umum"];
+        }
+
+        jurusan.innerHTML = "";
+        list.forEach(j => {
+            const option = document.createElement("option");
+            option.textContent = j;
+            jurusan.appendChild(option);
+        });
+    }
+
+    // Kirim form
+    function submitForm() {
+        alert("Formulir berhasil dikirim! Terima kasih.");
+    }
+</script>
+
+</body>
+</html>
